@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html id="htmlRegister">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="E-Health System for support of Polyclinics">
+    <link rel="stylesheet" href="../assets/patient.css">
+    <title>E-Health System</title>
+</head>
+
+<body id="bodyRegister">
+    <div id="containerRegister">
+        <h3 style="color: white;font-size: 30px;">Regjistrohu Tani</h3>
+        <p style="color: white;font-size: 20px;">Mirë se vini. Ju lutemi futni të dhënat e kërkuara.</p>
+        <form id="formRegister">
+            <div class="coloumn">
+                <div class="inbox">
+                    <label for="username">Emri</label>
+                    <input type="text" name="Username" id="username" placeholder="Emri" minlength="2" required>
+                </div>
+                <div class="inbox">
+                    <label for="surname">Mbiemri</label>
+
+                    <input type="text" name="Surname" id="surname" placeholder="Mbiemri" required>
+                </div>
+            </div>
+            <div class="inbox">
+                <label for="dateOfBirth" style="display: block;">Datë e lindjes</label>
+                <input type="date" name="dateOfBirth" id="dateOfBirth" style="width: 50%;" required >
+            </div>
+            <div class="gender-box" style="margin-top: 18px;">
+                <label>Gjinia</label>
+                <div class="gender-option">
+                    <div class="gender">
+                        <input type="radio" name="gjinia" id="M" value="M" checked>
+                        <label>M</label>
+                    </div>
+                    <div class="gender">
+                        <input type="radio" name="gjinia" id="F" value="F">  
+                        <label>F</label>
+                    </div>
+                </div>
+            </div>
+            <div class="inbox">
+                <label for="email">Email</label>
+                <input type="email" name="Email" id="email" placeholder="Email" required>
+            </div>
+            <div class="inbox last">
+                <label for="password">Fjalëkalimi</label>
+                <input type="password" name="password" id="password" placeholder="fjalëkalimi" minlength="5" required>
+            </div>
+            <input type="submit" id="btn" value="Regjistrohu" >
+            <div id="llogariDiv">
+            <p class="llogari">Keni tashmë një llogari , <a href="loginPacient.php">Log in</a> </p>
+            </div>
+            <!--- Ketu do te kete vetem form dhe nje background--->
+        </form>
+    </div>
+    <script src="script/register.js"></script>
+</body>
+
+</html>

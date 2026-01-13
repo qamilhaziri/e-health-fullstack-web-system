@@ -1,0 +1,36 @@
+<?php
+
+/* http://localhost/e-health/back-end/patient/patientController.php */
+
+require_once('../database.php');
+require_once('../basicFunctions.php');
+require_once("../sessionController.php");
+require_once('patient.php');
+
+$method = $_SERVER['REQUEST_METHOD'];
+$input = json_decode(file_get_contents('php://input'),true);
+$patient = new Patient();
+
+switch($method) {
+    case 'GET':
+        if(isset($_GET['id']))
+            $patient->getPatient($_GET['id'],$con);
+        elseif(isset($_GET['me']))
+            $patient->getMe($_SESSION['userID'],$con);
+        else
+            $patient->getAllPatient($con);
+        break;
+    
+    case 'PATCH':
+        $patient->updatePatient($input,$_GET['id'],$con);
+        break;
+
+    default:
+        http_response_code(400);
+        echo "BAD REQUEST";
+
+}
+
+
+
+?>

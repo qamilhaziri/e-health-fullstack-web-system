@@ -1,0 +1,837 @@
+
+/* ================ REGISTRATION FORM ================ */
+* {
+    box-sizing:border-box;
+    font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif ;
+}
+
+a{
+    text-decoration: none;
+}
+
+#bodyRegister {
+    padding: 15px 50px 50px 50px;
+    background-color:#EAF6FF;
+}
+
+#containerRegister {
+    width: 60%;
+    border-radius: 15px;
+    margin: auto;
+    background-color: #0D3B66 ;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    padding: 0 55px 5px ;
+}
+
+#formRegister  {
+    width: 80%;
+    padding-bottom: 40px;
+}
+
+#formRegister label{
+    font-size: 20px;
+    color: white;
+}
+
+
+#formRegister  .inbox {
+    width: 100%;
+    margin-top: 18px;
+}
+
+#formRegister .inbox input {
+    width: 100%;
+    height: 50px;
+    outline: none;
+    border: 2px solid #0D3B66;
+    border-radius: 6px;
+    padding: 0 15px;
+    font-size: 1rem;
+    color: #333;
+    margin-top: 13px;
+}
+
+#formRegister .coloumn {
+    display: flex;
+    column-gap: 50px;
+    
+}
+
+#formRegister .gender-option{
+    display: flex;
+    align-items: center;
+    column-gap: 15px;
+}
+
+#formRegister #btn {
+    width: 100%;
+    height: 45px;
+    border: none;
+    margin-top: 15px;
+    background-color: white;
+    font-size: 15px;
+    border-radius: 10px;
+    color: #0D3B66;
+    font-weight: 420;
+    margin-top: 45px;
+    cursor: pointer;
+    
+}
+
+#formRegister .gender-option .gender{
+    padding: 10px;
+}
+
+#formRegister .gender-option .gender input{
+   cursor: pointer;
+}
+
+.lajmrim {
+    color: rgba(255, 0, 0, 0.828);
+}
+
+#llogariDiv {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 12px;
+}
+
+.llogari {
+    color: white;
+    font-size: 18px;
+}
+
+
+.llogari a {
+    text-decoration: none;
+    color:#53ab7c;
+    font-size: 21px;
+}
+
+@media (max-width: 570px){
+    #formRegister .coloumn {
+    flex-wrap: wrap;
+    }
+  
+}
+
+@media (max-width: 650px){
+    #containerRegister {
+        width: 100%;
+    }
+}
+
+/* ================ LOGIN FORM ================ */
+
+#bodyLogin {
+    background-color: #EAF6FF;
+   
+}
+
+#containerLogin {
+    width: 70%;
+    background-color: #0D3B66;
+    margin: auto;
+    color: white;
+    padding:100px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border-radius: 30% 70% 40% 60% / 76% 6% 94% 24%  ;
+    margin-top: 70px;
+}
+
+#formLogin {
+    width: 50%;
+}
+
+#formLogin .boxLogin {
+    margin-top: 18px;
+    width: 100%;
+}
+
+#formLogin .boxLogin input {
+    width: 100%;
+    height: 50px;
+    border-radius: 6px;
+    outline: none;
+    border: 2px solid #0D3B66;
+    color: #333;
+    font-size: 1rem;
+    padding: 0 15px;
+}
+
+#formLogin #btn {
+    width: 80%;
+    height: 45px;
+    font-size: 15px;
+    background-color: white;
+    color: #0D3B66;
+    border: none;
+    margin-top: 20px;
+    border-radius: 10px;
+    font-weight: 420;
+    cursor: pointer;
+}
+#btnDiv{
+    display: flex;
+    justify-content: center;
+}
+
+#containerLogin h3 {
+    color: white;
+    font-size: 30px;
+}
+
+#containerLogin > p {
+    color: white;
+    font-size: 20px;
+
+}
+
+.divL{
+    display: flex;
+    justify-content: center;
+    margin-top: 12px;
+}
+
+.lContent{
+    font-size: 18px;
+}
+
+.lContent a {
+    text-decoration: none;
+    color:/*rgb(125, 183, 62)*/ #53ab7c;
+    font-size: 21px;
+}
+
+
+
+
+
+@media (max-width:800px) {
+
+    #containerLogin {
+        border-radius: 40px;
+        padding: 20px;
+    }
+
+    #containerLogin > p {
+    font-size: 17px;
+    }
+
+    .lContent{
+    font-size: 14px;
+    width: 100%;
+
+    }
+
+    .lContent a {
+    font-size: 17px;
+    }
+}
+
+@media (max-width:450px) {
+
+    .lContent{
+    font-size: 10px;
+    }
+
+    .lContent a {
+    font-size: 10px;
+    }
+}
+
+
+/* ================ DASHBOARD PATIENT ================ */
+
+.wrapper {
+    height: 100vh;
+    display: grid;
+    grid-gap: 10px;
+    grid-template-columns: 200px 1fr 1fr;
+    grid-template-rows: 80px 1fr 80px;
+    grid-template-areas: 
+    "sidebar header header"
+    "sidebar content content"
+    "sidebar footer footer";
+}
+
+.sideBar {
+    grid-area: sidebar;
+    background-color: #0D3B66;
+    display: grid;
+    border-radius: 12px;
+    position:fixed;
+    height: 800px;
+    width: 200px;
+}
+
+.sideBar ul {
+    display: grid;
+    grid-gap: 30px;
+    height: 200px;
+   /* justify-content: center; */
+    align-items: center;
+    text-decoration: none;
+    list-style: none;
+}
+
+.sideBar ul li a {
+    color: white;
+    font-size: 18px;
+    transition: all ease 0.4s;
+    text-decoration: none;
+}
+.sideBar ul li a:hover,
+.sideBar ul li a:active,
+.sideBar ul li a:focus {
+    color: #53ab7c;
+}
+
+.logout {
+    position: absolute;
+    bottom: 0; 
+    padding: 25px;
+    
+}
+
+.header {
+    grid-area: header;
+    background-color: #0D3B66;
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    border-radius: 10px;
+    
+}
+
+.header img {
+    height: 170px;
+}
+
+.content {
+    grid-area: content;
+   /* background-color: #0D3B66; */
+    display: grid;
+    grid-gap:10px;
+    padding: 20px;
+}
+
+.homeBox {
+    margin: 10px;
+    background-color:rgba(65, 123, 135, 0.25);
+    border-radius: 6px;
+    padding-bottom: 10px;
+    padding-right: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.homeBox h3 {
+    color:#0D3B66;
+}
+
+.tabelaRezultate {
+    width: 70%;
+    text-align: left;
+    border-collapse: collapse;
+}
+
+.tabelaRezultate th,td {
+    border-bottom: 1px solid white ;
+    padding: 10px;
+}
+
+.tabelaRezultate tr:nth-child(even) {
+    background-color: #EAF6FF;
+}
+
+
+.tabelaRezultate tr:nth-child(odd):hover {
+    background-color:rgba(65, 123, 135, 0.25);
+}
+
+
+
+.shiko .shikoBtn {
+    color: white;
+    border-radius: 5px;
+    padding: 5px;
+    width: 100%;
+    background-color: #0D3B66;
+    height: 100%;
+    border: none;
+    cursor: pointer;
+}
+
+.shiko .shikoBtn:hover {
+    background-color: #051340;
+    transition: all ease 0.4s;
+}
+
+.anulo .anuloBtn {
+    color: white;
+    border-radius: 5px;
+    padding: 5px;
+    width: 100%;
+    background-color: #961720;
+    height: 100%;
+    border: none;
+    cursor: pointer;
+}
+
+.status {
+    color: white;
+    border-radius: 5px;
+    width: 100%;
+    padding: 5px;
+    background-color: #72D2F5;
+    height: 100%;
+    border: none;
+    cursor: pointer;
+    color: #051340;
+}
+
+.tabelaRezultate td:nth-child(4) {
+    text-align: center;
+}
+
+.footer {
+    grid-area: footer;
+    background-color: #0D3B66;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px 10px 0 0 ;
+    font-size: 14px;
+}
+
+.footer p {
+    margin: 5px;
+}
+
+@media (max-width: 760px) {
+
+    .wrapper {
+        grid-template-areas: 
+        "sidebar sidebar sidebar"
+        "header header header"
+        "content content content"
+        "footer footer footer";
+        grid-template-rows: 70px 70px 1fr 80px;
+    }
+
+    .sideBar {
+        justify-content: center;
+        align-items: center;
+        position: relative;
+        height: auto;
+        width:auto;
+       padding-bottom: 14px ; 
+    }
+
+    .logout {
+        padding: 0px;
+    }
+
+    .sideBar ul {
+        height: auto;
+        display:inline-block ;
+        grid-gap: 2px;
+    }
+
+    .sideBar ul li {
+        display: inline-block;
+        margin-right: 19px;
+    }
+
+    .header {
+        justify-content: center;
+        
+    }
+    .header img{
+        height: 150px;
+    }
+
+    .logout {
+        position: relative;
+    }
+
+
+}
+
+@media (max-width:480px) {
+    .homeBox {
+        margin: 0;
+      
+        padding-left: 10px;
+        width: 100%;
+    }
+
+    .content {
+        padding: 10px;
+    }
+
+    .tabelaRezultate th,td {
+    padding: 6px;
+}
+}
+
+
+/* ================ MEDICAL HISTORY PATIENT ================ */
+
+.wrapperMH {
+    height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: 80px 1fr 80px;
+    grid-template-areas: "headerMH"
+                         "contentMH"
+                         "footerMH";
+    padding-left: 25px;
+    padding-right: 25px;
+
+    
+}
+
+.headerMH{
+    grid-area: headerMH;
+    background-color: #0D3B66;
+    color: white;
+    border-radius: 10px;
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+    
+}
+
+.headerMH a {
+   
+    color: white;
+    text-decoration: none;
+}
+
+.contentMH {
+    grid-area: contentMH;
+    display: grid;
+    grid-gap: 10px;
+    padding: 25px;
+}
+
+.boxMH {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-items: center;
+    margin: 10px;
+    background-color:rgba(65, 123, 135, 0.25);
+    border-radius: 6px;
+    padding-bottom: 10px;
+}
+
+.tabelaRezultate {
+    margin-top: 5px;
+}
+
+.footerMH {
+    grid-area: footerMH;
+    background-color: #0D3B66;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+}
+
+.footerMH p {
+    margin: 5px;
+}
+
+p.statusAktive {
+    color: white;
+    border-radius: 5px;
+    width: 100%;
+    padding: 5px;
+    background-color: #72D2F5;
+    height: 100%;
+    border: none;
+    cursor: pointer;
+    color: #051340;
+}
+
+p.statusAnuluar {
+     color: white;
+    border-radius: 5px;
+    width: 100%;
+    padding: 5px;
+    background-color: #961720;
+    height: 100%;
+    border: none;
+    cursor: pointer;
+    color: white;
+
+}
+
+p.statusPerfunduar {
+     color: white;
+    border-radius: 5px;
+    width: 100%;
+    padding: 5px;
+    background-color: #7d72f5;
+    height: 100%;
+    border: none;
+    cursor: pointer;
+    color: #051340;
+
+}
+
+/* CHILDREN HISTORY */
+.tb td:nth-child(4) {
+    text-align: left;
+}
+
+
+/* ================ APPOINTMENT PATIENT ================ */
+.containerV{
+    grid-area: contentMH;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 20px; 
+    margin-bottom: 50px;   
+}
+
+.containerV form {
+    background-color:rgba(65, 123, 135, 0.25);
+    width: 60%;
+    height: 90%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 80px;
+    padding: 30px;
+    border-radius: 15px;
+    border: 1px solid #0D3B66 ;
+    
+}
+
+.containerV .boxV {
+    width: 100%;
+}
+
+.containerV form input {
+    width: 100%;
+    height: 40px;
+    outline: none;
+    border: 2px solid #EAF6FF ;
+    border-radius: 6px;
+    padding: 0 15px;
+    font-size: 1rem;
+    color: #333;
+    margin-top: 20px;
+}
+
+.coloumnV{
+    display: flex;
+    width: 100%;
+    justify-content: center;
+    gap: 10px;
+}
+
+.containerV label {
+    font-size: 20px;
+    color: black;
+    font-weight: 600;
+    
+}
+
+.boxSelect {
+    display: flex;
+    flex-direction: column;
+}
+
+.boxV select {
+    width: 50%;
+    height: 40px;
+    border-radius: 6px;
+    margin-top: 20px;
+}
+
+.columnDate {
+    display: flex;
+    gap: 10px;
+
+}
+.columnDate .date {
+    width: 20%;
+    display: flex;
+    justify-content: center;
+    
+}
+
+.columnDate .time {
+    width: 15%;
+    display: flex;
+    justify-content: center;
+}
+
+#btnV {
+    width: 50%;
+    height: 45px;
+    border: none;
+    font-size: 15px;
+    font-weight: 420;
+    cursor: pointer;
+    background-color: white;
+    color: black;
+
+}
+
+/* ================ REGISTER CHILD ================ */
+
+.boxGenderOption{
+    display: flex;
+    align-items: center;
+    column-gap: 15px;
+}
+
+
+.boxGender{
+    width: 100%;
+}
+
+.boxGender .boxGenderOption input {
+    width: 15px;
+    height: 15px;
+    margin-right: 11px;
+}
+
+.columnWH {
+    display: flex;
+    gap: 10px;
+}
+
+.boxV .columnWH input {
+    width: 23%;
+}
+
+.contKG, .contCM {
+    display:flex;
+    align-items: end;
+}
+
+.kg, .cm{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: white;
+    height: 30px;
+    width: 30px;
+    border-radius: 15px;
+    font-size: 12px;
+}
+
+#btnF {
+    width: 50%;
+    height: 80px;
+    border: none;
+    font-size: 15px;
+    font-weight: 420;
+    cursor: pointer;
+    background-color: white;
+    color: black;
+}
+
+.boxDate {
+    width: 30%;
+}
+
+.boxV #dateOfBirth {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.parent {
+    display: flex;
+    justify-content: center;
+}
+
+.parentInput {
+   text-align: center;
+}
+
+/* ================ INFO Medical (Analysis,anamnesis,recipe,Child) ================ */
+
+.containerV {
+    margin-bottom: 100px;
+}
+
+.containerV table {
+    background-color:rgba(65, 123, 135, 0.25);
+    width: 60%;
+    height: 100%;
+    text-align: left;
+    padding: 55px;
+    border-spacing: 10px;
+    border-radius: 15px;
+}
+
+.containerV table td{
+   border-bottom: none;
+   
+}
+
+.containerV table tbody tr{
+  
+  margin-bottom: 10px;
+   
+}
+
+.containerV table th{
+    background-color:rgba(65, 123, 135, 0.25);
+    text-align: left;
+    padding-left: 13px;
+    border-radius: 5px;
+    transition: 0.2s;
+}
+
+.containerV table td{
+    background-color: #EAF6FF;
+    border-radius: 5px;
+    transition: 0.2s;
+    word-wrap: break-word;
+    max-width: 450px;
+}
+
+
+.containerV table th:hover {
+    background-color:#EAF6FF;
+}
+
+.containerV table td:hover {
+    background-color:rgba(65, 123, 135, 0.25);
+}
+
+#childTable input {
+    width: 100%;
+    height: 100%;
+    background-color: #EAF6FF;
+    outline: none;
+    border: none;
+    border-radius: 2px;
+}
+
+.ruajBtn {
+   
+}
