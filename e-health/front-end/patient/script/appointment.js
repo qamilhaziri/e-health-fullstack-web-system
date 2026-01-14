@@ -107,6 +107,7 @@ function displayDoctors(doctors) {
     let html = "";
 
     doctors.forEach(doctor => {
+        if(doctor.statusAccount == 'Aktive')
         html += `<option id="${doctor.mjeku_id}" value="${doctor.mjeku_id}" data-repartid="${doctor.repart_id}" data-orariF="${doctor.orari_punes_fillim}" data-orariM="${doctor.orari_punes_mbarim}">${doctor.emri} ${doctor.mbiemri} - ${doctor.specializimi}</option>`;
     })
 

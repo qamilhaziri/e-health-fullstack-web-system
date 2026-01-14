@@ -835,3 +835,58 @@ p.statusPerfunduar {
 .ruajBtn {
    
 }
+
+
+/* ================ ADMIN ================ */
+#DoctorTable input,select {
+    width: 100%;
+    height: 100%;
+    background-color: #EAF6FF;
+    outline: none;
+    border: none;
+    border-radius: 2px;
+}
+
+#RepartTable input {
+    width: 100%;
+    height: 100%;
+    background-color: #EAF6FF;
+    outline: none;
+    border: none;
+    border-radius: 2px;
+}
+
+#RepartTable td {
+
+    height: 10%;
+  
+}
+
+.kerkoCl{
+    display: flex;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+#kerkoIn {
+    width: 150px;
+    height: 30px;
+    background-color: #EAF6FF;
+    outline: none;
+    border: none;
+    border-radius: 2px;
+    padding-left: 10px;
+}
+
+#kerkoBtn {
+    width: 50px;
+    height: 30px ;
+    border: none;
+    font-size: 15px;
+    font-weight: 420;
+    cursor: pointer;
+    background-color: white;
+    color: black;
+    padding: 5px;
+    border-radius: 7px;
+}

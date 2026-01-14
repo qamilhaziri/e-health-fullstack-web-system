@@ -4,7 +4,6 @@
 
 require_once('../database.php');
 require_once('../basicFunctions.php');
-require_once("../sessionController.php");
 require_once('patient.php');
 
 $method = $_SERVER['REQUEST_METHOD'];
@@ -17,14 +16,18 @@ switch($method) {
             $patient->getPatient($_GET['id'],$con);
         elseif(isset($_GET['me']))
             $patient->getMe($_SESSION['userID'],$con);
+        elseif($_GET['action'] == "byName" && $_GET['name'] != null)
+            $patient->getPatientByName($_GET['name'],$con);
         else
             $patient->getAllPatient($con);
         break;
     
     case 'PATCH':
+        if($_GET['action'] == 'delete')
+             $patient->deletePatient($_GET['id'],$con);
+        else
         $patient->updatePatient($input,$_GET['id'],$con);
         break;
-
     default:
         http_response_code(400);
         echo "BAD REQUEST";

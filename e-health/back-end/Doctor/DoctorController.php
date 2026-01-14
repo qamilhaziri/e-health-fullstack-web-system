@@ -16,10 +16,21 @@ if($input){
 switch($method){
 
     case "GET":
+        if(isset($_GET['id'])){
+            $doctor->getDoctor($_GET['id'],$con);
+        }
+        else{
         $doctor->getAllDoctors($con);
+        }
         break;
     case "POST":
         $doctor->createDoctor($input,$con);
+        break;
+     case 'PATCH':
+        if($_GET['action'] == 'delete')
+            $doctor->deleteDoctor($_GET['id'],$con);
+        else
+        $doctor->updateDoctor($input,$_GET['id'],$con);
         break;
     default :
         http_response_code(400);

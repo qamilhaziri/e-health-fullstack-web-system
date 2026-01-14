@@ -4,7 +4,8 @@ class Patient {
 
 
     function getPatient($id, $con){
-        $stmt = $con->prepare("Select * from pacientet where pacient_ID = ?");
+        $stmt = $con->prepare("Select pacient_ID,emri,mbiemri,datelindja,gjinia,adresa,numer_telefonit,email,koha_krijua 
+                                from pacientet where pacient_ID = ?");
         $result = $stmt->execute([$id]);
 
         if($result){
@@ -16,6 +17,25 @@ class Patient {
         }
 
     }
+
+    function getPatientByName($name, $con){
+        $query = '%' . $name . '%';
+
+        $stmt = $con->prepare("Select pacient_ID,emri,mbiemri,datelindja,gjinia,adresa,numer_telefonit,email,koha_krijua,status 
+                                from pacientet where emri like ? ");
+        $result = $stmt->execute([$query]);
+
+        if($result){
+            $getResult = $stmt->fetchAll(PDO::FETCH_ASSOC);
+            echo json_encode($getResult);
+        }else {
+            http_response_code(404);
+            echo "Error fetching data";
+        }
+
+    }
+
+
 
     function getMe($id, $con){
         $stmt = $con->prepare("Select emri,mbiemri from pacientet where pacient_ID = ?");
@@ -116,7 +136,24 @@ class Patient {
     }
 
 
+     function deletePatient($id,$con) {
+        $stmt = $con->prepare("update pacientet set status = 'JoAktive' where pacient_ID = ?");
+        $stmt->execute([$id]);
 
+        $result = $stmt->rowCount();
+
+        if($result > 0){
+            $response = http_response_code(409);
+            echo "Successfully Deleted";
+            exit(); 
+        }
+        else{
+            $response = http_response_code(500);
+            echo "Error while deleting";
+            exit(); 
+        }
+
+    }
 
 }
 

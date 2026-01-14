@@ -17,23 +17,39 @@ if($method == 'POST'){
 
     $input['Email'] = htmlspecialchars($input['Email']);
     $input['Password'] = htmlspecialchars($input['Password']);
+    $user = $input['User'];
 
     checkEmpty($input);
 
-    $stmt = $con->prepare('Select * from pacientet where email = ?');
+    $stmt = "";
+
+    if($user == 'Patient')
+        $stmt = $con->prepare('Select * from pacientet where email = ?');
+    if($user == 'Admin')
+        $stmt =  $con->prepare('Select * from administratoret where email = ?');
 
     $stmt->execute([$input['Email']]);
 
     $result = $stmt->rowCount();
 
     if($result > 0) {
-        $patient = $stmt -> fetchAll(PDO::FETCH_ASSOC);
+        $userData = $stmt -> fetchAll(PDO::FETCH_ASSOC);
 
-        if(password_verify($input['Password'],$patient[0]['password'])) {
-            $_SESSION['userID'] = $patient[0]['pacient_ID'];  
-         
-            
-            echo json_encode(["redirect" => "/e-health/front-end/patient/mainPacient.php"]);
+        if($userData[0]['status'] == 'JoAktive'){
+            http_response_code(401);
+            echo "No active account";
+            exit();
+        }
+
+        if(password_verify($input['Password'],$userData[0]['password'])) {
+            if($user == 'Patient'){
+                $_SESSION['userID'] = $userData[0]['pacient_ID'];  
+                echo json_encode(["redirect" => "/e-health/front-end/patient/mainPacient.php"]);
+            }
+            if($user == 'Admin'){
+                $_SESSION['adminID'] = $userData[0]['administratoret_id']; 
+                echo json_encode(["redirect" => "/e-health/front-end/admin/mainAdmin.php"]);
+            } 
             exit();
         }
         else {

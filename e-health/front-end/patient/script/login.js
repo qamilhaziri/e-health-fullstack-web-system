@@ -6,7 +6,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const loginData = {
             Email : document.getElementById('email').value,
-            Password : document.getElementById('password').value
+            Password : document.getElementById('password').value,
+            User : "Patient"
         }
 
         loginRequest(loginData);

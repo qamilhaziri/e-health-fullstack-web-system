@@ -10,12 +10,22 @@ if(!isset($_SESSION['userID'])){
 
 
 if(isset($_GET['logout'])){
-    session_destroy();
-    session_unset();
-    setcookie(session_name(),'');
+   
+    unset($_SESSION['userID']);
+    
     echo json_encode(["redirect" => "/e-health/front-end/patient/loginPacient.php"]);
     exit();
 }
 
+/*
 
+ session_destroy();
+    session_unset();
+    unset($_SESSION['userID'])
+    setcookie(session_name(),'');
+    echo json_encode(["redirect" => "/e-health/front-end/patient/loginPacient.php"]);
+    exit();
+
+
+*/ 
 ?>
