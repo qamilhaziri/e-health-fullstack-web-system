@@ -25,7 +25,10 @@ switch($method) {
     case 'GET':
         if(isset($_GET['id'])){
             $children->getChild($_GET['id'], $con);
-        }else {
+        }
+        elseif(isset($_GET['patientId']))
+            $children->getAllChildren($_GET['patientId'],$con);
+        else {
             $children->getAllChildren($_SESSION['userID'],$con);
         }
         break;

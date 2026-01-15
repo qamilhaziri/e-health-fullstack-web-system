@@ -3,6 +3,7 @@
 require_once("../database.php");
 require_once("../basicFunctions.php");
 require_once("Doctor.php");
+session_start();
 
 $method = $_SERVER['REQUEST_METHOD'];
 $input = json_decode(file_get_contents("php://input"),true);
@@ -19,6 +20,8 @@ switch($method){
         if(isset($_GET['id'])){
             $doctor->getDoctor($_GET['id'],$con);
         }
+        elseif(isset($_GET['app']))
+            $doctor->getAllAppointment($con,$_SESSION['doctorID']);
         else{
         $doctor->getAllDoctors($con);
         }

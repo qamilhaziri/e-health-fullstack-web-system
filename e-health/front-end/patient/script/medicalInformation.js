@@ -2,19 +2,7 @@
     
 document.addEventListener('DOMContentLoaded',() => {
 
-    fetch('http://localhost/e-health/back-end/sessionController.php', {
-        method: 'GET',
-        headers: {
-            'Content-Type': 'application/json'
-        },
-        credentials: 'include',
-    }).then(response => {
-        return response.json() 
-    }).then(data => {
-        if(data != null){
-             window.location.href = data.redirect;
-        }
-    })
+  
 
     const url = new URLSearchParams(location.search);
     let id = url.get('id');

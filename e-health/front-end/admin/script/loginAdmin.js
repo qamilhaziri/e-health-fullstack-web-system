@@ -17,7 +17,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 function loginRequest(loginData) {
     console.log('making request');
-    fetch('http://localhost/e-health/back-end/loginPatientController.php',{
+    fetch('http://localhost/e-health/back-end/loginController.php',{
         method : 'POST',
         headers : {
             'Content-Type': 'application/json'

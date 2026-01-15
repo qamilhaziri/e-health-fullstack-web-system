@@ -1,18 +1,6 @@
 document.addEventListener('DOMContentLoaded', () =>{
 
-  /* 1 */  fetch('http://localhost/e-health/back-end/sessionController.php', {
-        method: 'GET',
-        headers: {
-            'Content-Type': 'application/json'
-        },
-        credentials: 'include',
-    }).then(response => {
-        return response.json() 
-    }).then(data => {
-        if(data != null){
-             window.location.href = data.redirect;
-        }
-    })
+  /* 1 */  
 
  /* 2 */   
     fetch('http://localhost/e-health/back-end/analysis/analysisController.php').then(response => {

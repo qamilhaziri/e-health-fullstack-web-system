@@ -27,6 +27,8 @@ if($method == 'POST'){
         $stmt = $con->prepare('Select * from pacientet where email = ?');
     if($user == 'Admin')
         $stmt =  $con->prepare('Select * from administratoret where email = ?');
+    if($user == 'Doctor')
+        $stmt =  $con->prepare('Select * from mjeket where email = ?');
 
     $stmt->execute([$input['Email']]);
 
@@ -35,7 +37,8 @@ if($method == 'POST'){
     if($result > 0) {
         $userData = $stmt -> fetchAll(PDO::FETCH_ASSOC);
 
-        if($userData[0]['status'] == 'JoAktive'){
+        if(isset($userData[0]['statusAccount']))
+        if($userData[0]['statusAccount'] == 'JoAktive'){
             http_response_code(401);
             echo "No active account";
             exit();
@@ -49,6 +52,21 @@ if($method == 'POST'){
             if($user == 'Admin'){
                 $_SESSION['adminID'] = $userData[0]['administratoret_id']; 
                 echo json_encode(["redirect" => "/e-health/front-end/admin/mainAdmin.php"]);
+            } 
+            if($user == 'Doctor'){
+                $_SESSION['doctorID'] = $userData[0]['mjeku_id']; 
+                if($userData[0]['repart_id'] == 1){
+                     $_SESSION['doctor1'] = 1; 
+                    echo json_encode(["redirect" => "/e-health/front-end/doctor/mainDoctor.php"]);
+                }
+                elseif($userData[0]['repart_id'] == 2){
+                     $_SESSION['doctor2'] = 2; 
+                    echo json_encode(["redirect" => "/e-health/front-end/doctor/mainDoctorPed.php"]);
+                }
+                else{
+                    $_SESSION['doctor3'] = 3; 
+                    echo json_encode(["redirect" => "/e-health/front-end/doctor/mainDoctorLab.php"]);
+                }
             } 
             exit();
         }

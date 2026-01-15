@@ -15,7 +15,7 @@
             <img src="photo/logoHeartWhite.png" alt="logoHeart" width="220px" height="220px">
             <nav class="navBar">
                 <a href="patient/loginPacient.php">E-Pacient
-                    <a href="">E-Mjeku</a>
+                    <a href="doctor/logindoctor.php">E-Mjeku</a>
             </nav>
         </div>
         <div class="contentMH">

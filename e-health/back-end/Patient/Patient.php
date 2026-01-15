@@ -21,7 +21,7 @@ class Patient {
     function getPatientByName($name, $con){
         $query = '%' . $name . '%';
 
-        $stmt = $con->prepare("Select pacient_ID,emri,mbiemri,datelindja,gjinia,adresa,numer_telefonit,email,koha_krijua,status 
+        $stmt = $con->prepare("Select pacient_ID,emri,mbiemri,datelindja,gjinia,adresa,numer_telefonit,email,koha_krijua,statusAccount 
                                 from pacientet where emri like ? ");
         $result = $stmt->execute([$query]);
 
@@ -137,7 +137,7 @@ class Patient {
 
 
      function deletePatient($id,$con) {
-        $stmt = $con->prepare("update pacientet set status = 'JoAktive' where pacient_ID = ?");
+        $stmt = $con->prepare("update pacientet set statusAccount = 'JoAktive' where pacient_ID = ?");
         $stmt->execute([$id]);
 
         $result = $stmt->rowCount();

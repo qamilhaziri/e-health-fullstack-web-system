@@ -25,6 +25,10 @@ switch($method){
     case 'GET':
         if(isset($_GET['id']))
             $recipe->getRecipe($_GET['id'],$con);
+        elseif(isset($_GET['Rid']))
+             $recipe->getRecipeDoctor($_GET['Rid'],$con);
+        elseif(isset($_GET['action']))
+            $recipe->getAllRecipeDoctor($_SESSION['doctorID'] ,$con);
         else
             $recipe->getAllRecipe($_SESSION['userID'] ,$con);
         break;

@@ -12,10 +12,8 @@ $input = json_decode(file_get_contents('php://input'),true);
 $analysis = new Analysis();
 
 if($input){
-checkEmpty($input);
-
-foreach($input as $data)
-    clearInput($data);
+    foreach($input as $data)
+        clearInput($data);
 }
 
 switch($method){
@@ -27,6 +25,12 @@ switch($method){
     case "GET":
         if(isset($_GET['id'])){
             $analysis->getAnalysisResult($_GET['id'],$con);
+        }
+        elseif(isset($_GET['Aid'])){
+            $analysis->getAnalysisResultDoctor($_GET['Aid'],$con);
+        } 
+        elseif(isset($_GET['action'])){
+            $analysis->getAllAnalysisResultDoctor($con,$_SESSION['doctorID']);
         }
         else {
             $analysis->getAllAnalysisResult($con,$_SESSION['userID']);

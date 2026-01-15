@@ -23,6 +23,10 @@ switch($method){
     case "GET":
         if(isset($_GET['id']))
             $anamnesis->getAnamnesis($_GET['id'],$con);
+        elseif(isset($_GET['Aid']))
+            $anamnesis->getAnamnesisDoctor($_GET['Aid'],$con);
+        elseif(isset($_GET['action']))
+            $anamnesis->getAllAnamnesisDoctor($_SESSION['doctorID'],$con);
         else{
             $anamnesis->getAllAnamnesis($_SESSION['userID'],$con);
         }

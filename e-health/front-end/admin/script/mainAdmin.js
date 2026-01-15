@@ -46,7 +46,7 @@ function displayPatientData(data) {
 
     let html ="";
     data.forEach(element => {
-        if(element.status == 'Aktive'){
+        if(element.statusAccount == 'Aktive'){
             html += ` <tr><td>${element.emri}</td><td>${element.mbiemri}</td><td>${element.datelindja}</td><td class="shiko"><a href="patientInfo.php?id=${element.pacient_ID}" type="submit" class="shikoBtn">Shiko</a></td><td class="anulo"><button type="submit" data-id=${element.pacient_ID} onclick="largo(this)" class="anuloBtn">Largo</button></td></tr>`
         }
     });

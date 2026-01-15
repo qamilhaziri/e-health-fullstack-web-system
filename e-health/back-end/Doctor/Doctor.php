@@ -170,6 +170,15 @@ class Doctor {
 
     }
 
+    function getAllAppointment(&$con,$id) {
+        $stmt = $con->prepare("Select * from vizitat v inner join pacientet p  on v.pacient_id = p.pacient_ID where mjeku_id = ?");
+        $stmt->execute([$id]);
+
+        $result = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+        echo json_encode($result);
+
+    }
 
 
 

@@ -1,18 +1,6 @@
 document.addEventListener('DOMContentLoaded', () =>{
 
-  /* 1 */  fetch('http://localhost/e-health/back-end/sessionController.php', {
-        method: 'GET',
-        headers: {
-            'Content-Type': 'application/json'
-        },
-        credentials: 'include',
-    }).then(response => {
-        return response.json() 
-    }).then(data => {
-        if(data != null){
-             window.location.href = data.redirect;
-        }
-    })
+  /* 1 */  
 
  /* 2 */   
     fetch('http://localhost/e-health/back-end/analysis/analysisController.php').then(response => {
@@ -106,9 +94,9 @@ function  displayAppointmentData(appointmentData) {
        let repart = "Mjeku Familjar";
 
        if(element.repart_id == 2)
-            repart= "Laborator";
+            repart= "Pediatri";
         else if(element.repart_id == 3)
-            repart= "Pediatri"
+            repart= "Laborator"
 
 
        html +=` <tr><td>${repart}</td><td>${element.emri} ${element.mbiemri}</td><td>${element.data_vizites}</td><td><p class="status${element.status}">${element.status}</p></td></tr>`;
@@ -124,7 +112,7 @@ function displayAnamnesisData(anamnesisData){
 
     let html ="";
     anamnesisData.forEach(element => {
-
+        if(element.femij_id == null)
         html += ` <tr><td>${element.anamneza_id}</td><td>${element.emri} ${element.mbiemri}</td><td>${element.simptoma}</td><td class="shiko"><a href="anamnesis.php?id=${element.anamneza_id}" type="submit" class="shikoBtn">Shiko</a></td></tr>`
     });
 
@@ -137,7 +125,7 @@ function  displayRecipeData(recipeData){
 
     let html ="";
     recipeData.forEach(element => {
-
+        if(element.femije_id == null)
        html += ` <tr><td>${element.emri} ${element.mbiemri}</td><td>${element.anamneza_id}</td><td>${element.diagnoza}</td><td class="shiko"><a href="recipe.php?id=${element.recete_id}" type="submit" class="shikoBtn">Shiko</a></td></tr>`
     });
 
