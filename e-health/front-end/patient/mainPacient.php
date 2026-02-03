@@ -29,6 +29,9 @@ require_once('session.php');
              <li>
                 <a href="femijRegistration.php">Regjistro Femijet</a>
             </li>
+            <li>
+                <a href="account.php">Llogaria</a>
+            </li>
              <li class="logout">
                 <a onclick="logout()" style="cursor:pointer;">Log out</a>
             </li>

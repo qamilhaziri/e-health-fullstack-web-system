@@ -22,7 +22,7 @@ document.addEventListener('DOMContentLoaded',() => {
 
     } else if(path == '/e-health/front-end/doctor/anamnesisInfo.php'){
 
-        fetch(`http://localhost/e-health/back-end/anamnesis/anamnesisController.php?id=${id}`).then(response => {
+        fetch(`http://localhost/e-health/back-end/anamnesis/anamnesisController.php?Aid=${id}`).then(response => {
             if(!response.ok)
                 console.log('Error fetching analysis data');
                 
@@ -34,7 +34,7 @@ document.addEventListener('DOMContentLoaded',() => {
             }) 
     } else if(path == '/e-health/front-end/doctor/recipeInfo.php') {
 
-        fetch(`http://localhost/e-health/back-end/recipe/recipeController.php?id=${id}`).then(response => {
+        fetch(`http://localhost/e-health/back-end/recipe/recipeController.php?Rid2=${id}`).then(response => {
             if(!response.ok)
                 console.log('Error fetching analysis data');
                 
@@ -81,7 +81,7 @@ function displayAnamnesisData(data) {
         pacient = data[0].Femija
 
     document.getElementById('pacient').innerText = pacient
-    document.getElementById('mjeku').innerText = data[0].Mjeku
+    document.getElementById('mjeku').innerText = data[0].mj
     document.getElementById('simptomat').innerText = data[0].simptoma
     document.getElementById('përshkrim').innerText = data[0].pershkrim
     document.getElementById('alergjitë').innerText = data[0].alergjit
@@ -99,7 +99,7 @@ function displayRecipeData(data) {
         pacient = data[0].Femija
 
     document.getElementById('pacient').innerText = pacient
-    document.getElementById('mjeku').innerText = data[0].Mjeku
+    document.getElementById('mjeku').innerText = data[0].mj
     document.getElementById('anamneza').innerText = data[0].anamneza_id
     document.getElementById('diagnoza').innerText = data[0].diagnoza
     document.getElementById('terapia').innerText = data[0].terapia

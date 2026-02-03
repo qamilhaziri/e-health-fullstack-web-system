@@ -17,6 +17,8 @@ switch($method) {
             $patient->getPatient($_GET['id'],$con);
         elseif(isset($_GET['me']))
             $patient->getMe($_SESSION['userID'],$con);
+        elseif(isset($_GET['accountInfo']))
+            $patient->getPatient($_SESSION['userID'],$con);
         elseif($_GET['action'] == "byName" && $_GET['name'] != null)
             $patient->getPatientByName($_GET['name'],$con);
         else
@@ -27,7 +29,7 @@ switch($method) {
         if($_GET['action'] == 'delete')
              $patient->deletePatient($_GET['id'],$con);
         else
-        $patient->updatePatient($input,$_GET['id'],$con);
+        $patient->updatePatient($input,$_SESSION['userID'],$con);
         break;
     default:
         http_response_code(400);

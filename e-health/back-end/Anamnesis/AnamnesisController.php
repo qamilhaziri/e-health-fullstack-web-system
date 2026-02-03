@@ -3,9 +3,10 @@
 /* http://localhost/e-health/back-end/anamnesis/anamnesisController.php */
 
 require_once('../database.php');
-require_once('../sessionController.php');
 require_once('../basicFunctions.php');
 require_once('Anamnesis.php');
+
+
 
 $method = $_SERVER['REQUEST_METHOD'];
 $input = json_decode(file_get_contents('php://input'),true);

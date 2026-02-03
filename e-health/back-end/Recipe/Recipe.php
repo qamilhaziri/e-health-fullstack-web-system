@@ -87,6 +87,24 @@ class Recipe {
 
     }
 
+    function getRecipeDoctor2($id, $con) {
+        $stmt = $con->prepare("Select r.*,concat(p.emri,' ',p.mbiemri) Pacient  ,concat(f.emri, ' ', f.mbiemri ) Femija,concat(m.emri,' ',m.mbiemri) mj
+                                from recetat r 
+                                inner join mjeket m on r.mjeku_id = m.mjeku_id 
+                                inner join pacientet p on r.pacient_id = p.pacient_ID  
+                                left join femijet f on r.femije_id = f.femij_id 
+                                where recete_id = ? and r.mjeku_id = ?");
+
+        $result = $stmt->execute([$id,$_SESSION['doctorID']]);
+
+        if($result){
+            $getResult = $stmt->fetchAll(PDO::FETCH_ASSOC);
+            echo json_encode($getResult);
+        } else {
+            echo 'Error fetching data !';
+        }
+    }
+
 
 }
 

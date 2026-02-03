@@ -41,6 +41,21 @@ class Appointment {
 
     }
 
+    function getAllAppointmentAdmin(&$con) {
+        $stmt = $con->prepare("select concat(p.emri,' ', p.mbiemri ) Pacient, CONCAT(m.emri,' ', m.mbiemri) Mjeku, v.data_vizites,v.status   from vizitat v 
+                                inner join mjeket m on v.mjeku_id = m.mjeku_id 
+                                inner join pacientet p  on v.pacient_id = p.pacient_ID
+                                where v.data_vizites > CURRENT_TIME()
+                                order by v.data_vizites ");
+        $stmt->execute();
+
+        $result = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+        echo json_encode($result);
+
+    }
+
+
     function getAllAppAll(&$con,$id){
         $stmt = $con->prepare("Select * from vizitat v inner join mjeket m  on v.mjeku_id = m.mjeku_id where pacient_id = ?");
         $stmt->execute([$id]);

@@ -83,7 +83,7 @@ class Anamnesis{
 
 
     function getAnamnesisDoctor($id,$con){
-        $stmt = $con->prepare("Select a.* ,concat(p.emri,' ',p.mbiemri) Pacient  ,concat(f.emri, ' ', f.mbiemri ) Femija
+        $stmt = $con->prepare("Select a.* ,concat(p.emri,' ',p.mbiemri) Pacient  ,concat(f.emri, ' ', f.mbiemri ) Femija,concat(m.emri,' ',m.mbiemri) mj
                                 from anamnezat a 
                                 inner join mjeket m on a.mjeku_id = m.mjeku_id 
                                 inner join pacientet p on a.pacient_id = p.pacient_ID  

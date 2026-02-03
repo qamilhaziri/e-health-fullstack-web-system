@@ -34,7 +34,11 @@ switch($method){
     case "GET":
         if(isset($_GET['id'])){
             $appointment->getAppointment($_GET['id'],$con);
-        }else{
+        }
+        elseif(isset($_GET['adminAll'])){
+            $appointment->getAllAppointmentAdmin($con);
+        }
+        else{
             $appointment->getAllAppointment($con,$_SESSION['userID']);
         }
         break;

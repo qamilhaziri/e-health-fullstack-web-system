@@ -27,6 +27,8 @@ switch($method){
             $recipe->getRecipe($_GET['id'],$con);
         elseif(isset($_GET['Rid']))
              $recipe->getRecipeDoctor($_GET['Rid'],$con);
+         elseif(isset($_GET['Rid2']))
+             $recipe->getRecipeDoctor2($_GET['Rid2'],$con);
         elseif(isset($_GET['action']))
             $recipe->getAllRecipeDoctor($_SESSION['doctorID'] ,$con);
         else

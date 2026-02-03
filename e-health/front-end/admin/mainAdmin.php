@@ -30,6 +30,9 @@ require_once('session.php');
             <li>
                 <a href="repartet.php">Repartet</a>
             </li>
+             <li>
+                <a href="historyApp.php">Vizitat</a>
+            </li>
              <li class="logout">
                 <a onclick="logout()" style="cursor:pointer;">Log out</a>
             </li>

@@ -93,7 +93,7 @@ function  displayRepart(Repart) {
     let html = "";
 
     Repart.forEach(element => {
-
+        if(element.status == 'Aktive')
        html +=`<option value="${element.repart_id}">${element.emri}</option>`;
         
     })
