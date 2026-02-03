@@ -23,3 +23,21 @@ Admin can:
 - view and manage patients and doctors
 - access patient and doctor data
 - create and manage all current wards etc...
+
+## DEMO
+
+- E-Patient
+
+https://github.com/user-attachments/assets/f6e27d0e-15c4-4699-aeb4-88b722cc908d
+
+- E-Doctor
+
+https://github.com/user-attachments/assets/d849f252-fb26-4fea-9c88-7af4b21024db
+
+-Admin
+
+
+https://github.com/user-attachments/assets/68f4dba9-70bb-43b5-839e-7565e895752b
+
+
+
