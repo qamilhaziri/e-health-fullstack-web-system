@@ -31,7 +31,10 @@ Admin can:
 
 - E-Patient
 
-https://github.com/user-attachments/assets/f6e27d0e-15c4-4699-aeb4-88b722cc908d
+
+https://github.com/user-attachments/assets/216c490d-1f02-4263-b0e6-d4b05003c360
+
+
 
 - E-Doctor
 
